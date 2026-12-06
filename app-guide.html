@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<script>try{document.documentElement.dataset.theme=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}</script>
+
+<link rel="icon" href="data:," />
+<title>AGRI-EYE TRIO K — منصة الذكاء الزراعي والاستشعار عن بُعد</title>
+<meta name="description" content="AGRI-EYE TRIO K — منصة هجينة لمراقبة المحاصيل عبر الأقمار الصناعية والدرون، تعمل عبر الإنترنت ودون اتصال. عرض للمستثمرين وجهات التوظيف." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f6f8f3;
+    --bg-soft:#edf2e7;
+    --surface:#ffffff;
+    --surface-2:#f0f4ec;
+    --ink:#152219;
+    --ink-2:#43544a;
+    --line:#d9e2d2;
+    --green:#2e7d43;
+    --green-deep:#1d5c31;
+    --green-soft:#e2efe0;
+    --ochre:#b97e26;
+    --red-ndvi:#c93b2e;
+    --shadow:0 10px 30px rgba(21,45,28,.08);
+    --radius:16px;
+  }
+:root[data-theme="dark"]{
+      --bg:#0b140f;
+      --bg-soft:#0f1c14;
+      --surface:#122019;
+      --surface-2:#16281c;
+      --ink:#e9f1e8;
+      --ink-2:#a9bcab;
+      --line:#24402e;
+      --green:#5cb877;
+      --green-deep:#7ccb95;
+      --green-soft:#1a3322;
+      --ochre:#d9a44a;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b140f;
+      --bg-soft:#0f1c14;
+      --surface:#122019;
+      --surface-2:#16281c;
+      --ink:#e9f1e8;
+      --ink-2:#a9bcab;
+      --line:#24402e;
+      --green:#5cb877;
+      --green-deep:#7ccb95;
+      --green-soft:#1a3322;
+      --ochre:#d9a44a;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:clip}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+    font-size:17px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:"IBM Plex Mono",monospace}
+  img{max-width:100%;display:block}
+  a{color:var(--green-deep)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 20px}
+  .nav-in a{
+    color:var(--ink-2);text-decoration:none;font-size:.92rem;font-weight:500;
+    padding:8px 12px;border-radius:999px;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center;
+  }
+  .nav-in a:hover{color:var(--ink);background:var(--surface-2)}
+  .nav-in .spacer{flex:1}
+  #langSel{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;white-space:nowrap;max-width:150px;
+  }
+  #langSel:hover{border-color:var(--green)}
+  #themeBtn{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;width:40px;height:40px;min-height:40px;padding:0;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;flex:none;
+  }
+  #themeBtn:hover{border-color:var(--green);color:var(--green-deep)}
+  #themeBtn svg{width:19px;height:19px}
+  #themeBtn .ic-sun{display:none}
+  :root[data-theme="dark"] #themeBtn .ic-sun{display:block}
+  :root[data-theme="dark"] #themeBtn .ic-moon{display:none}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;color:#fff;overflow:hidden}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(to top, rgba(7,20,11,.93) 8%, rgba(7,20,11,.55) 55%, rgba(7,20,11,.35))}
+  html[dir="ltr"] .hero .shade{background:linear-gradient(to top, rgba(7,20,11,.93) 8%, rgba(7,20,11,.55) 55%, rgba(7,20,11,.35))}
+  .hero-in{position:relative;padding:110px 20px 64px}
+  .hero .brand-line{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-family:"IBM Plex Mono",monospace;letter-spacing:.12em;font-size:.82rem;color:#bfe3c6;text-transform:uppercase;max-width:100%}
+  .hero .brand-line::before{content:"";width:34px;height:2px;background:#7ccb95}
+  .hero h1{
+    font-family:"IBM Plex Mono",monospace;direction:ltr;text-align:start;
+    font-size:clamp(2rem,9vw,4.4rem);line-height:1.05;margin:18px 0 6px;font-weight:600;letter-spacing:-.01em;overflow-wrap:break-word;
+  }
+  .hero .sub{font-size:clamp(1.25rem,3vw,1.7rem);font-weight:600;margin:0 0 14px;color:#eaf5ec}
+  .hero p.lead{max-width:640px;color:#d3e4d5;font-size:1.05rem;margin:0 0 26px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+  .chip{
+    border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 14px;
+    font-size:.88rem;color:#eef6ee;background:rgba(10,30,16,.35);
+  }
+  .chip b{color:#8fd79f;font-weight:600}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:.98rem;
+    padding:12px 24px;border-radius:12px;min-height:48px;transition:transform .15s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:#3d9e57;color:#fff}
+  .btn-primary:hover{background:#35914d}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.45)}
+  .btn-ghost:hover{background:rgba(255,255,255,.18)}
+
+  /* ---------- Stats strip ---------- */
+  .stats{background:var(--green-deep);color:#eaf5ec}
+  @media (prefers-color-scheme: dark){.stats{background:#0f2416}}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .stat{padding:26px 18px;text-align:center;border-inline-start:1px solid rgba(255,255,255,.14)}
+  .stat:first-child{border-inline-start:none}
+  .stat .num{font-family:"IBM Plex Mono",monospace;font-size:2rem;font-weight:600;line-height:1.1;color:#fff}
+  .stat .lbl{font-size:.9rem;color:#c4dcc8;margin-top:4px}
+  @media (max-width:640px){.stats .wrap{grid-template-columns:repeat(2,1fr)}.stat{border-top:1px solid rgba(255,255,255,.12)}}
+
+  /* ---------- Sections ---------- */
+  section{padding:76px 0}
+  section.soft{background:var(--bg-soft)}
+  .sec-head{max-width:720px;margin-bottom:38px}
+  .sec-head h2{font-size:clamp(1.6rem,3.6vw,2.2rem);line-height:1.35;margin:0 0 10px;font-weight:700}
+  .sec-head p{color:var(--ink-2);margin:0;font-size:1.02rem}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.16em;color:var(--green);text-transform:uppercase;display:block;margin-bottom:10px;direction:ltr;text-align:start}
+
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media (max-width:860px){.grid-3,.grid-2{grid-template-columns:1fr}}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);
+  }
+  .card h3{margin:0 0 8px;font-size:1.15rem;font-weight:700}
+  .card p{margin:0;color:var(--ink-2);font-size:.98rem}
+  .card .ic{
+    width:46px;height:46px;border-radius:12px;background:var(--green-soft);color:var(--green-deep);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .card .ic svg{width:24px;height:24px}
+
+  /* How it works */
+  .mode-card{overflow:hidden;padding:0;display:flex;flex-direction:column}
+  .mode-card img{height:230px;width:100%;object-fit:cover}
+  .mode-card .body{padding:26px}
+  .mode-tag{
+    display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;
+    padding:3px 12px;border-radius:999px;margin-bottom:12px;letter-spacing:.06em;
+  }
+  .tag-on{background:#dcefe0;color:#1d5c31}
+  .tag-off{background:#f3e5cd;color:#7c5410}
+  @media (prefers-color-scheme: dark){.tag-on{background:#1a3322;color:#7ccb95}.tag-off{background:#3a2c12;color:#d9a44a}}
+  .mode-card ul{margin:14px 0 0;padding-inline-start:20px;color:var(--ink-2);font-size:.97rem}
+  .mode-card li{margin-bottom:6px}
+  .mode-card li b{color:var(--ink)}
+
+  /* Index explorer */
+  .explorer{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+  .idx-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:20px 22px 0}
+  .idx-tab{
+    font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.95rem;cursor:pointer;
+    border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);
+    border-radius:999px;padding:8px 20px;min-height:42px;
+  }
+  .idx-tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  .explorer-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:0}
+  @media (max-width:860px){.explorer-grid{grid-template-columns:1fr}}
+  .canvas-box{padding:22px}
+  .canvas-box canvas{width:100%;height:auto;border-radius:12px;display:block;background:#20301f}
+  .scale-bar{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.82rem;color:var(--ink-2)}
+  .scale-grad{flex:1;height:10px;border-radius:5px;background:linear-gradient(to left,#1a7a2e,#7cc24a,#e8d44d,#e08a2e,#c93b2e)}
+  html[dir="ltr"] .scale-grad{background:linear-gradient(to right,#c93b2e,#e08a2e,#e8d44d,#7cc24a,#1a7a2e)}
+  .stress-row{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+  .stress-row label{font-size:.92rem;font-weight:600}
+  .stress-row input[type="range"]{flex:1;min-width:160px;accent-color:var(--green);min-height:36px}
+  .stress-val{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--green-deep);min-width:52px;text-align:center}
+  .idx-info{padding:22px 26px 26px;border-inline-start:1px solid var(--line)}
+  @media (max-width:860px){.idx-info{border-inline-start:none;border-top:1px solid var(--line)}}
+  .idx-info h3{font-family:"IBM Plex Mono",monospace;margin:0 0 4px;font-size:1.5rem;direction:ltr;text-align:start}
+  .idx-info .full{font-weight:600;color:var(--green-deep);margin-bottom:12px;font-size:.98rem}
+  .idx-info p{color:var(--ink-2);font-size:.97rem;margin:0 0 14px}
+  .idx-info .use{background:var(--surface-2);border-radius:12px;padding:14px 16px;font-size:.93rem}
+  .idx-info .use b{display:block;margin-bottom:4px;color:var(--ink)}
+  .sim-note{font-size:.8rem;color:var(--ink-2);padding:0 22px 18px}
+
+  /* Crops */
+  .crop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:860px){.crop-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.crop-grid{grid-template-columns:1fr}}
+  .crop{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);
+  }
+  .crop .crop-ic{font-size:0;margin-bottom:12px;color:var(--green-deep)}
+  .crop .crop-ic svg{width:30px;height:30px}
+  .crop h3{margin:0 0 6px;font-size:1.1rem}
+  .crop p{margin:0;color:var(--ink-2);font-size:.94rem}
+  .crop.wide{grid-column:span 2}
+  @media (max-width:520px){.crop.wide{grid-column:span 1}}
+  .crop-photo{padding:0;overflow:hidden;min-height:180px}
+  .crop-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+  .crop-photo{position:relative}
+  .crop-photo span{
+    position:absolute;bottom:12px;inset-inline-start:12px;background:rgba(8,22,12,.72);color:#eaf5ec;
+    padding:4px 14px;border-radius:999px;font-size:.88rem;font-weight:600;
+  }
+
+  /* Outputs */
+  .out-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media (max-width:640px){.out-list{grid-template-columns:1fr}}
+  .out{
+    display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:20px 22px;
+  }
+  .out .fmt{
+    font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.85rem;background:var(--green-soft);color:var(--green-deep);
+    border-radius:8px;padding:6px 10px;white-space:nowrap;direction:ltr;
+  }
+  .out h3{margin:0 0 4px;font-size:1.02rem}
+  .out p{margin:0;color:var(--ink-2);font-size:.93rem}
+
+  /* Timeline */
+  .timeline{position:relative;padding-inline-start:28px}
+  .timeline::before{content:"";position:absolute;inset-inline-start:8px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .tl-item{position:relative;padding-bottom:34px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{
+    content:"";position:absolute;inset-inline-start:-26px;top:8px;width:14px;height:14px;border-radius:50%;
+    background:var(--green);border:3px solid var(--bg);
+  }
+  section.soft .tl-item::before{border-color:var(--bg-soft)}
+  .tl-item .ver{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--green);font-weight:600;letter-spacing:.05em}
+  .tl-item h3{margin:2px 0 6px;font-size:1.15rem}
+  .tl-item p{margin:0;color:var(--ink-2);max-width:640px;font-size:.98rem}
+  .badge-dev{display:inline-block;background:#f3e5cd;color:#7c5410;font-size:.8rem;font-weight:600;border-radius:999px;padding:2px 12px;margin-inline-start:8px;vertical-align:middle}
+  @media (prefers-color-scheme: dark){.badge-dev{background:#3a2c12;color:#d9a44a}}
+
+  /* Tech chips */
+  .tech{display:flex;flex-wrap:wrap;gap:10px}
+  .tech span{
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 18px;
+    font-family:"IBM Plex Mono",monospace;font-size:.92rem;font-weight:500;direction:ltr;
+  }
+
+  /* Access / investor */
+  .access{background:var(--green-deep);color:#e9f4ea;border-radius:22px;padding:38px;box-shadow:var(--shadow)}
+  @media (prefers-color-scheme: dark){.access{background:#0f2416}}
+  .access h2{margin:0 0 12px;font-size:1.55rem;color:#fff}
+  .access p{color:#cfe3d2;max-width:680px;margin:0 0 22px}
+  .access-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:860px){.access-grid{grid-template-columns:1fr}}
+  .access-item{border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:20px;background:rgba(255,255,255,.05)}
+  .access-item h3{margin:0 0 6px;font-size:1.02rem;color:#fff}
+  .access-item p{margin:0;font-size:.93rem;color:#c4dcc8}
+
+  /* About / contact */
+  .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:start}
+  @media (max-width:860px){.about{grid-template-columns:1fr}}
+  .person{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow)}
+  .person .avatar{
+    width:72px;height:72px;border-radius:50%;background:var(--green-deep);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;
+    font-size:1.5rem;font-weight:600;margin-bottom:16px;
+  }
+  .person h3{margin:0;font-size:1.35rem}
+  .person .role{color:var(--green-deep);font-weight:600;margin:2px 0 12px}
+  .person p{color:var(--ink-2);margin:0;font-size:.97rem}
+  .contact-list{display:flex;flex-direction:column;gap:12px}
+  .contact-item{
+    display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:16px 20px;text-decoration:none;color:var(--ink);min-height:56px;
+  }
+  .contact-item:hover{border-color:var(--green)}
+  .contact-item .ci{color:var(--green-deep);display:flex}
+  .contact-item .ci svg{width:22px;height:22px}
+  .contact-item b{display:block;font-size:.98rem}
+  .contact-item small{color:var(--ink-2);font-family:"IBM Plex Mono",monospace;font-size:.85rem;direction:ltr;text-align:start;display:block}
+
+  .hero-logo{
+    width:104px;height:104px;border-radius:50%;object-fit:cover;margin-bottom:20px;
+    border:3px solid rgba(212,175,55,.85);box-shadow:0 12px 30px rgba(0,0,0,.45);background:#fff;
+  }
+  @media (max-width:640px){.hero-logo{width:84px;height:84px}}
+  .qr-block{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:28px}
+  .qr-block a{display:block;flex:none;line-height:0}
+  .qr-block img{width:132px;height:132px;border-radius:14px;border:1px solid var(--line);background:#fff;padding:6px}
+  .qr-block .qr-txt b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px}
+  .qr-block .qr-txt span{color:var(--ink-2);font-size:.93rem;display:block;max-width:420px}
+  .qr-block .qr-txt .mono{font-size:.85rem;color:var(--green-deep)}
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--ink-2);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+  footer .mono{min-width:0;overflow-wrap:anywhere}
+  .tech span{max-width:100%;overflow-wrap:anywhere}
+  .credits{font-size:.8rem;color:var(--ink-2);margin-top:26px}
+  .credits a{color:var(--ink-2)}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a href="index.html" data-i18n="nav_home">← الرئيسية</a>
+    <a href="#overview" data-i18n="nav_overview">نظرة عامة</a>
+    <a href="#how" data-i18n="nav_how">كيف يعمل</a>
+    <a href="#indices" data-i18n="nav_indices">المؤشرات</a>
+    <a href="#crops" data-i18n="nav_crops">المحاصيل</a>
+    <a href="#journey" data-i18n="nav_journey">رحلة التطوير</a>
+    <a href="#access" data-i18n="nav_access">للمستثمرين</a>
+    <a href="#contact" data-i18n="nav_contact">تواصل</a>
+    <span class="spacer"></span>
+    <select id="langSel" aria-label="Language / اللغة">
+      <option value="ar">العربية</option>
+      <option value="en">English</option>
+      <option value="it">Italiano</option>
+      <option value="ru">Русский</option>
+      <option value="ro">Română</option>
+    </select>
+    <button id="themeBtn" type="button" aria-label="الوضع الليلي / النهاري — Dark / Light mode">
+      <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</nav>
+
+<header class="hero">
+  <img class="bg" src="app-guide-assets/hero-fields.webp" alt="منظر جوي لحقول زراعية خضراء وبنية مرتبة على شكل رقع هندسية" />
+  <div class="shade"></div>
+  <div class="wrap hero-in">
+    <img class="hero-logo" src="app-guide-assets/logo.png" alt="شعار AGRI-EYE TRIO K — Khaled Albakour" width="640" height="640" />
+    <div class="brand-line">AgriTech · Remote Sensing · GIS</div>
+    <h1>AGRI-EYE TRIO K</h1>
+    <p class="sub" data-i18n="hero_sub">منصة ذكاء زراعي هجينة لمراقبة المحاصيل ودعم القرار</p>
+    <p class="lead" data-i18n="hero_lead">تجمع المنصة بين الاستشعار عن بُعد عبر الأقمار الصناعية (Sentinel-2 وSentinel-1 وبيانات المناخ عبر Google Earth Engine) وتحليل صور الدرون وملفات GeoTIFF دون اتصال، لتمنح المزارع والمهندس صورة دقيقة عن صحة المحصول ورطوبته — من أي مكان، وبأي مستوى اتصال.</p>
+    <div class="chips">
+      <span class="chip" data-i18n="chip_hybrid"><b>هجين:</b> يعمل Online وOffline</span>
+      <span class="chip">Sentinel-2 · Sentinel-1</span>
+      <span class="chip">Google Earth Engine</span>
+      <span class="chip" data-i18n="chip_reports">تقارير PDF وخرائط GIS</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:khaled.albakour.geo@gmail.com?subject=AGRI-EYE%20TRIO%20K%20—%20Live%20Demo%20Request" data-i18n="cta_demo">طلب عرض حي مباشر</a>
+      <a class="btn btn-ghost" href="https://agri-eye3k.pages.dev" target="_blank" rel="noopener" data-i18n="cta_site">زيارة موقع المنصة</a>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><div class="num">5</div><div class="lbl" data-i18n="stat_indices">مؤشرات طيفية للنبات والرطوبة والمياه</div></div>
+    <div class="stat"><div class="num">7</div><div class="lbl" data-i18n="stat_modules">وحدات تحليل: 5 محاصيل + تربة + محرك شامل</div></div>
+    <div class="stat"><div class="num">2</div><div class="lbl" data-i18n="stat_modes">وضعا تشغيل: عبر الإنترنت ودون اتصال</div></div>
+    <div class="stat"><div class="num">5+</div><div class="lbl" data-i18n="stat_exports">صيغ مخرجات: PDF وGeoJSON وKML/KMZ وShapefile</div></div>
+  </div>
+</div>
+
+<section id="overview">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Overview</span>
+      <h2 data-i18n="ov_title">لماذا AGRI-EYE TRIO K؟</h2>
+      <p data-i18n="ov_text">في كثير من المناطق الزراعية يكون الاتصال بالإنترنت ضعيفاً أو متقطعاً، بينما قرارات الري والتسميد والحصاد لا تنتظر. بُنيت المنصة لتسد هذه الفجوة: تحليل فضائي متقدم عندما يتوفر الاتصال، وتحليل محلي كامل عندما ينقطع.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div>
+        <h3 data-i18n="ov_c1t">مراقبة فضائية مستمرة</h3>
+        <p data-i18n="ov_c1p">صور Sentinel-2 البصرية ورادار Sentinel-1 الذي يخترق الغيوم، مع بيانات مناخية، تتيح متابعة نمو المحصول وكشف الإجهاد مبكراً على مستوى الحقل كاملاً.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 16.5 3 22M21 2l-9.6 9.6M15.5 2.5c2 4 6 8 3 11.5-2.3 2.7-6.8 1-9.5-1.3C6.4 10.4 5.4 6 8 3.5 10 1.6 13 1.7 15.5 2.5Z"/></svg></div>
+        <h3 data-i18n="ov_c2t">استقلال كامل عن الاتصال</h3>
+        <p data-i18n="ov_c2p">محرك تحليل محلي يعالج صور الدرون وملفات GeoTIFF على الجهاز نفسه، فيعمل في الحقول النائية والمناطق ضعيفة التغطية دون أي خادم خارجي.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M9 15h6M9 11h2"/></svg></div>
+        <h3 data-i18n="ov_c3t">قرارات موثقة قابلة للمشاركة</h3>
+        <p data-i18n="ov_c3p">كل تحليل يتحول إلى تقرير PDF احترافي وخرائط بصيغ GIS قياسية، جاهزة للمشاركة مع المزارع أو الإدارة أو الجهات البحثية.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">How it works</span>
+      <h2 data-i18n="how_title">محركان في منصة واحدة</h2>
+      <p data-i18n="how_text">وضعان متكاملان يغطيان دورة التحليل كاملة: من رسم حدود الحقل، إلى حساب المؤشرات، إلى إصدار التقرير.</p>
+    </div>
+    <div class="grid-2">
+      <article class="card mode-card">
+        <img src="app-guide-assets/ndvi-map.jpg" alt="خريطة مؤشر NDVI ملونة بالأحمر والأخضر فوق حقول زراعية كما تظهر من القمر الصناعي" />
+        <div class="body">
+          <span class="mode-tag tag-on">ONLINE</span>
+          <h3 data-i18n="how_on_t">الوضع المتصل — الاستشعار الفضائي</h3>
+          <p data-i18n="how_on_p">عبر Google Earth Engine تصل المنصة إلى أرشيف الأقمار الصناعية والمناخ لحظياً.</p>
+          <ul>
+            <li data-i18n="how_on_1"><b>Sentinel-2:</b> صور بصرية متعددة الأطياف لحساب مؤشرات الغطاء النباتي</li>
+            <li data-i18n="how_on_2"><b>Sentinel-1:</b> رادار SAR يعمل ليلاً ويخترق الغيوم لمتابعة الرطوبة والبنية</li>
+            <li data-i18n="how_on_3"><b>بيانات مناخية:</b> سياق الطقس المرافق لكل فترة تحليل</li>
+            <li data-i18n="how_on_4"><b>خرائط ميدانية GIS:</b> رسم حدود الحقول وإدارتها على الخريطة</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card mode-card">
+        <img src="app-guide-assets/drone.jpg" alt="درون زراعي يحلق فوق حقل ذرة أخضر" />
+        <div class="body">
+          <span class="mode-tag tag-off">OFFLINE</span>
+          <h3 data-i18n="how_off_t">الوضع غير المتصل — التحليل المحلي</h3>
+          <p data-i18n="how_off_p">محرك محلي مستقل يعالج البيانات على جهاز المستخدم مباشرة، دون إرسال أي ملف إلى الخارج.</p>
+          <ul>
+            <li data-i18n="how_off_1"><b>صور الدرون:</b> تحليل لقطات جوية عالية الدقة للحقل</li>
+            <li data-i18n="how_off_2"><b>ملفات GeoTIFF:</b> معالجة الراستر الجغرافي وحساب المؤشرات منه</li>
+            <li data-i18n="how_off_3"><b>خصوصية كاملة:</b> بيانات الحقل لا تغادر الجهاز</li>
+            <li data-i18n="how_off_4"><b>نفس المخرجات:</b> تقارير وخرائط مطابقة للوضع المتصل</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="indices">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Spectral Indices</span>
+      <h2 data-i18n="idx_title">مستكشف المؤشرات الطيفية</h2>
+      <p data-i18n="idx_text">خمسة مؤشرات أساسية تقرأ حالة المحصول من الضوء المنعكس عنه. اختر مؤشراً وحرّك منزلق الإجهاد لترى كيف تتغير خريطة الحقل.</p>
+    </div>
+    <div class="explorer">
+      <div class="idx-tabs" role="tablist" aria-label="Spectral indices">
+        <button class="idx-tab" role="tab" data-idx="ndvi" aria-selected="true">NDVI</button>
+        <button class="idx-tab" role="tab" data-idx="ndre" aria-selected="false">NDRE</button>
+        <button class="idx-tab" role="tab" data-idx="ndmi" aria-selected="false">NDMI</button>
+        <button class="idx-tab" role="tab" data-idx="ndwi" aria-selected="false">NDWI</button>
+        <button class="idx-tab" role="tab" data-idx="evi2" aria-selected="false">EVI2</button>
+      </div>
+      <div class="explorer-grid">
+        <div class="canvas-box">
+          <canvas id="fieldCanvas" width="640" height="420"></canvas>
+          <div class="scale-bar">
+            <span data-i18n="scale_low">ضعيف / مجهد</span>
+            <div class="scale-grad"></div>
+            <span data-i18n="scale_high">سليم / كثيف</span>
+          </div>
+          <div class="stress-row">
+            <label for="stressRange" data-i18n="stress_lbl">شدة إجهاد الحقل</label>
+            <input type="range" id="stressRange" min="0" max="100" value="30" />
+            <span class="stress-val" id="stressVal">30%</span>
+          </div>
+        </div>
+        <div class="idx-info">
+          <h3 id="idxName">NDVI</h3>
+          <div class="full" id="idxFull">Normalized Difference Vegetation Index</div>
+          <p id="idxDesc">المؤشر الأشهر لصحة الغطاء النباتي وكثافته: يقارن انعكاس الأشعة تحت الحمراء القريبة بالضوء الأحمر ليكشف نشاط التمثيل الضوئي وقوة النمو.</p>
+          <div class="use"><b data-i18n="idx_use_lbl">متى يُستخدم؟</b><span id="idxUse">متابعة النمو عبر الموسم، كشف مناطق الضعف مبكراً، وتقدير الكتلة الحيوية قبل الحصاد.</span></div>
+        </div>
+      </div>
+      <p class="sim-note" data-i18n="sim_note">محاكاة توضيحية لطريقة عرض المؤشر داخل المنصة، وليست بيانات حقل حقيقية.</p>
+    </div>
+  </div>
+</section>
+
+<section id="crops" class="soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Crop Modules</span>
+      <h2 data-i18n="crop_title">وحدات متخصصة لكل محصول</h2>
+      <p data-i18n="crop_text">لكل محصول عتبات ومراحل نمو مختلفة؛ لذلك تضم المنصة وحدات مضبوطة لكل محصول، إضافة إلى تحليل التربة ومحرك شامل لأي محصول آخر.</p>
+    </div>
+    <div class="crop-grid">
+      <div class="crop crop-photo">
+        <img src="app-guide-assets/wheat.webp" alt="حقل قمح ذهبي ناضج عند غروب الشمس" />
+        <span data-i18n="crop_wheat">القمح</span>
+      </div>
+      <div class="crop">
+        <div class="crop-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M12 8C12 5 10 2.5 6.5 2c.3 3.8 2.3 6 5.5 6ZM12 8c0-3 2-5.5 5.5-6-.3 3.8-2.3 6-5.5 6ZM12 14c0-3-2-5.5-5.5-6 .3 3.8 2.3 6 5.5 6ZM12 14c0-3 2-5.5 5.5-6-.3 3.8-2.3 6-5.5 6Z"/></svg></div>
+        <h3 data-i18n="crop_corn">الذرة</h3>
+        <p data-i18n="crop_corn_p">متابعة كثافة الغطاء والرطوبة خلال مراحل النمو السريع الحساسة لنقص المياه.</p>
+      </div>
+      <div class="crop">
+        <div class="crop-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="7"/><path d="M11 6c0-2 1-3.5 3-4M14 10h.01M9 15h.01M12 17h.01"/></svg></div>
+        <h3 data-i18n="crop_potato">البطاطا</h3>
+        <p data-i18n="crop_potato_p">رصد صحة المجموع الخضري وكشف الإجهاد المائي والأمراض قبل ظهورها الواضح.</p>
+      </div>
+      <div class="crop">
+        <div class="crop-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-7"/><path d="M12 15c-4 0-7-2.5-7-7 4 0 7 2.5 7 7ZM12 15c4 0 7-2.5 7-7-4 0-7 2.5-7 7ZM12 9c0-3 1.5-5.5 4-7 .5 3.5-1 6-4 7Z"/></svg></div>
+        <h3 data-i18n="crop_peanut">الفول السوداني</h3>
+        <p data-i18n="crop_peanut_p">متابعة تغطية التربة ونمو الغطاء الأرضي الكثيف عبر الموسم.</p>
+      </div>
+      <div class="crop crop-photo">
+        <img src="app-guide-assets/olive.jpg" alt="منظر جوي لبستان زيتون مرتب في صفوف منتظمة" />
+        <span data-i18n="crop_olive">الزيتون</span>
+      </div>
+      <div class="crop">
+        <div class="crop-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20c0-4 3-6 7-6s7 2 7 6M8 10c1.5-1 6.5-1 8 0M12 4v3M9 6.5 12 4l3 2.5"/></svg></div>
+        <h3 data-i18n="crop_soil">تحليل التربة</h3>
+        <p data-i18n="crop_soil_p">قراءة مؤشرات التربة والرطوبة السطحية لدعم قرارات التسميد والري.</p>
+      </div>
+      <div class="crop wide">
+        <div class="crop-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></div>
+        <h3 data-i18n="crop_uni">المحرك الشامل — Universal Engine</h3>
+        <p data-i18n="crop_uni_p">لأي محصول غير مدرج: يطبق المحرك المؤشرات الطيفية نفسها بمعايير قابلة للضبط، فيمتد التحليل إلى محاصيل جديدة دون إعادة بناء المنصة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="outputs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Outputs</span>
+      <h2 data-i18n="out_title">مخرجات جاهزة للعمل الميداني والبحثي</h2>
+      <p data-i18n="out_text">نتائج التحليل لا تبقى داخل التطبيق؛ بل تخرج بصيغ قياسية تندمج مع أي سير عمل GIS أو إدارة مزرعة.</p>
+    </div>
+    <div class="out-list">
+      <div class="out"><span class="fmt">PDF</span><div><h3 data-i18n="out_pdf_t">تقارير احترافية</h3><p data-i18n="out_pdf_p">تقرير مصور بالخرائط والمؤشرات والإحصاءات، جاهز للطباعة والمشاركة مع المزارع أو الإدارة.</p></div></div>
+      <div class="out"><span class="fmt">GeoJSON</span><div><h3 data-i18n="out_geo_t">بيانات مفتوحة للويب</h3><p data-i18n="out_geo_p">حدود الحقول ونتائج التحليل بصيغة خفيفة تندمج مع تطبيقات الويب والخرائط التفاعلية.</p></div></div>
+      <div class="out"><span class="fmt">KML / KMZ</span><div><h3 data-i18n="out_kml_t">عرض فوري في Google Earth</h3><p data-i18n="out_kml_p">افتح نتائجك مباشرة في Google Earth لعرضها على أي جهة دون برامج متخصصة.</p></div></div>
+      <div class="out"><span class="fmt">SHP</span><div><h3 data-i18n="out_shp_t">Shapefile لأدوات GIS</h3><p data-i18n="out_shp_p">الصيغة القياسية لبرامج نظم المعلومات الجغرافية الاحترافية مثل QGIS وArcGIS.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="journey" class="soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Development Journey</span>
+      <h2 data-i18n="jr_title">رحلة التطوير</h2>
+      <p data-i18n="jr_text">من سكربتات بحثية إلى منتج متكامل متعدد المنصات — تطور موثق خطوة بخطوة.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="ver">PHASE 01</div>
+        <h3 data-i18n="jr_1t">سكربتات Google Earth Engine</h3>
+        <p data-i18n="jr_1p">البداية: سكربتات JavaScript على منصة Earth Engine لتحليل صور Sentinel وحساب مؤشرات القمح والبطاطا والذرة، وهي نواة المنصة المنشورة في مستودع GitHub العام.</p>
+      </div>
+      <div class="tl-item">
+        <div class="ver">PHASE 02 · V1.2.1</div>
+        <h3 data-i18n="jr_2t">تطبيق Windows متكامل</h3>
+        <p data-i18n="jr_2p">تحولت السكربتات إلى تطبيق سطح مكتب كامل بمحرك تحليل محلي للدرون وGeoTIFF، مع واجهة متعددة اللغات وتقارير PDF — وطُبق فعلياً على تحليلات مزارع في إيطاليا.</p>
+      </div>
+      <div class="tl-item">
+        <div class="ver">PHASE 03</div>
+        <h3 data-i18n="jr_3t">نسخة الهاتف المحمول<span class="badge-dev" data-i18n="jr_dev">قيد التطوير</span></h3>
+        <p data-i18n="jr_3p">نسخة Android بنفس محرك التحليل ومراحل مسح ميداني موجهة، لنقل المنصة من المكتب إلى الحقل مباشرة.</p>
+      </div>
+    </div>
+    <div style="margin-top:44px">
+      <div class="sec-head" style="margin-bottom:18px">
+        <h2 style="font-size:1.3rem" data-i18n="tech_title">التقنيات المستخدمة</h2>
+      </div>
+      <div class="tech">
+        <span>Google Earth Engine</span><span>Sentinel-2</span><span>Sentinel-1 SAR</span>
+        <span>JavaScript</span><span>Python</span><span>GeoTIFF</span><span>GIS Mapping</span>
+        <span>NDVI · NDRE · NDMI · NDWI · EVI2</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="access" style="padding-top:0">
+  <div class="wrap">
+    <div class="access">
+      <span class="kicker" style="color:#8fd79f">For Investors &amp; Employers</span>
+      <h2 data-i18n="acc_title">العرض والوصول</h2>
+      <p data-i18n="acc_text">المنصة منتج حقيقي قيد التطوير النشط، وحماية ملكيته الفكرية جزء من نموذج عمله. لذلك يعتمد الوصول إليه على العرض المباشر والعقود، لا على النسخ التجريبية العامة.</p>
+      <div class="access-grid">
+        <div class="access-item">
+          <h3 data-i18n="acc_1t">عرض حي عند الطلب</h3>
+          <p data-i18n="acc_1p">يعرض المطور المنصة بنفسه في اجتماع مباشر أو مكالمة فيديو، ويجيب عن الأسئلة التقنية والتجارية أثناء العرض.</p>
+        </div>
+        <div class="access-item">
+          <h3 data-i18n="acc_2t">لا نسخة تجريبية عامة</h3>
+          <p data-i18n="acc_2p">لا يوجد تحميل أو تجربة عامة للتطبيق في هذه المرحلة؛ الوصول الكامل يأتي بعد اتفاق واضح بين الطرفين.</p>
+        </div>
+        <div class="access-item">
+          <h3 data-i18n="acc_3t">الكود المصدري بعقد</h3>
+          <p data-i18n="acc_3p">الاستحواذ على الكود المصدري أو ترخيصه متاح للمستثمرين والشركات بموجب عقد موقع يحفظ حقوق الطرفين.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Developer</span>
+      <h2 data-i18n="ct_title">المطوّر والتواصل</h2>
+    </div>
+    <div class="about">
+      <div class="person">
+        <div class="avatar">KA</div>
+        <h3 data-i18n="ct_name">خالد البكور</h3>
+        <div class="role">Khaled Albakour — Geospatial Specialist &amp; Web Developer</div>
+        <p data-i18n="ct_bio">مؤسس KM COMPANY ومبتكر AGRI-EYE TRIO K. متخصص في نظم المعلومات الجغرافية والاستشعار عن بُعد وتطوير تطبيقات الويب وسطح المكتب، يعمل على تحويل بيانات الأقمار الصناعية والدرون إلى أدوات قرار عملية للمزارعين والمهندسين.</p>
+      </div>
+      <div class="contact-list">
+        <a class="contact-item" href="mailto:khaled.albakour.geo@gmail.com">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <span><b data-i18n="ct_email">البريد الإلكتروني</b><small>khaled.albakour.geo@gmail.com</small></span>
+        </a>
+        <a class="contact-item" href="https://wa.me/963958687748" target="_blank" rel="noopener">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>
+          <span><b>WhatsApp</b><small dir="ltr">+963 958 687 748</small></span>
+        </a>
+        <a class="contact-item" href="https://agri-eye3k.pages.dev" target="_blank" rel="noopener">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></span>
+          <span><b data-i18n="ct_platform">موقع منصة AGRI-EYE</b><small>agri-eye3k.pages.dev</small></span>
+        </a>
+        <a class="contact-item" href="https://km-company.pages.dev/" target="_blank" rel="noopener">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span>
+          <span><b>KM COMPANY</b><small>km-company.pages.dev</small></span>
+        </a>
+        <a class="contact-item" href="https://github.com/Khaled8M" target="_blank" rel="noopener">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></span>
+          <span><b>GitHub</b><small>github.com/Khaled8M</small></span>
+        </a>
+      </div>
+    </div>
+  </div>
+    <div class="qr-block">
+      <a href="https://agri-eye3k.pages.dev" target="_blank" rel="noopener"><img src="app-guide-assets/qr.png" alt="QR — agri-eye3k.pages.dev" width="900" height="900" /></a>
+      <div class="qr-txt">
+        <b data-i18n="qr_title">موقع AGRI-EYE الرسمي</b>
+        <span data-i18n="qr_caption">امسح رمز QR بكاميرا هاتفك لزيارة موقع المنصة مباشرة.</span>
+        <span class="mono" dir="ltr">agri-eye3k.pages.dev</span>
+      </div>
+    </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>AGRI-EYE TRIO K — <span data-i18n="ft_by">من تطوير</span> Khaled Albakour · KM COMPANY</span>
+    <span class="mono" dir="ltr">Sentinel-2 · Sentinel-1 · Google Earth Engine</span>
+  </div>
+  <div class="wrap credits" data-i18n="ft_credits">صور الحقول والدرون والزيتون: صور توضيحية من Pexels ومصادر مفتوحة — أما لقطات التطبيق الحقيقية فتُعرض في العرض الحي المباشر.</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Index explorer ---------- */
+  var INDICES = {
+    ndvi: {
+      full: "Normalized Difference Vegetation Index",
+      base: 0.62, spread: 0.30,
+      desc: {
+        ar: "المؤشر الأشهر لصحة الغطاء النباتي وكثافته: يقارن انعكاس الأشعة تحت الحمراء القريبة بالضوء الأحمر ليكشف نشاط التمثيل الضوئي وقوة النمو.",
+        en: "The most widely used index for vegetation health and density: it compares near-infrared reflectance with red light to reveal photosynthetic activity and growth vigor.",
+        it: "L'indice più diffuso per la salute e la densità della vegetazione: confronta la riflettanza nel vicino infrarosso con la luce rossa per rivelare l'attività fotosintetica e il vigore della crescita.",
+        ru: "Самый распространённый индекс здоровья и густоты растительности: сравнивает отражение в ближнем инфракрасном диапазоне с красным светом, выявляя фотосинтетическую активность и силу роста.",
+        ro: "Cel mai utilizat indice pentru sănătatea și densitatea vegetației: compară reflectanța în infraroșu apropiat cu lumina roșie pentru a revela activitatea fotosintetică și vigoarea creșterii."
+      },
+      use: {
+        ar: "متابعة النمو عبر الموسم، كشف مناطق الضعف مبكراً، وتقدير الكتلة الحيوية قبل الحصاد.",
+        en: "Tracking growth through the season, spotting weak zones early, and estimating biomass before harvest.",
+        it: "Seguire la crescita durante la stagione, individuare precocemente le zone deboli e stimare la biomassa prima del raccolto.",
+        ru: "Отслеживание роста в течение сезона, раннее выявление слабых зон и оценка биомассы перед уборкой урожая.",
+        ro: "Urmărirea creșterii pe parcursul sezonului, depistarea timpurie a zonelor slabe și estimarea biomasei înainte de recoltare."
+      }
+    },
+    ndre: {
+      full: "Normalized Difference Red Edge",
+      base: 0.48, spread: 0.26,
+      desc: {
+        ar: "يستخدم نطاق الحافة الحمراء (Red Edge) لقياس محتوى الكلوروفيل بدقة، ويبقى حساساً في مراحل النمو المتقدمة حيث يتشبع NDVI ويفقد دقته.",
+        en: "Uses the red-edge band to measure chlorophyll content accurately, staying sensitive in late growth stages where NDVI saturates and loses precision.",
+        it: "Utilizza la banda del bordo rosso (Red Edge) per misurare con precisione il contenuto di clorofilla, restando sensibile nelle fasi avanzate di crescita, quando l'NDVI si satura e perde precisione.",
+        ru: "Использует диапазон красного края (Red Edge) для точного измерения содержания хлорофилла и сохраняет чувствительность на поздних стадиях роста, когда NDVI насыщается и теряет точность.",
+        ro: "Folosește banda marginii roșii (Red Edge) pentru a măsura cu precizie conținutul de clorofilă, rămânând sensibil în fazele avansate de creștere, când NDVI se saturează și își pierde precizia."
+      },
+      use: {
+        ar: "تقييم الحالة الغذائية والنيتروجين في المحاصيل الكثيفة والمتقدمة مثل الذرة والقمح قبل الحصاد.",
+        en: "Assessing nutrient and nitrogen status in dense, late-stage crops such as corn and wheat before harvest.",
+        it: "Valutare lo stato nutrizionale e l'azoto in colture dense e avanzate, come mais e grano prima del raccolto.",
+        ru: "Оценка питательного состояния и азота в густых посевах поздних стадий, таких как кукуруза и пшеница перед уборкой.",
+        ro: "Evaluarea stării nutriționale și a azotului în culturi dense și avansate, precum porumbul și grâul înainte de recoltare."
+      }
+    },
+    ndmi: {
+      full: "Normalized Difference Moisture Index",
+      base: 0.30, spread: 0.34,
+      desc: {
+        ar: "يقيس محتوى الماء داخل أنسجة النبات من انعكاس الأشعة تحت الحمراء القصيرة، فيكشف الإجهاد المائي قبل أن يظهر على شكل ذبول مرئي.",
+        en: "Measures water content inside plant tissue from short-wave infrared reflectance, revealing water stress before it shows as visible wilting.",
+        it: "Misura il contenuto d'acqua nei tessuti vegetali dalla riflettanza nell'infrarosso a onde corte, rivelando lo stress idrico prima che si manifesti come avvizzimento visibile.",
+        ru: "Измеряет содержание воды в тканях растений по отражению в коротковолновом инфракрасном диапазоне, выявляя водный стресс до того, как он проявится видимым увяданием.",
+        ro: "Măsoară conținutul de apă din țesuturile plantelor pe baza reflectanței în infraroșu cu unde scurte, dezvăluind stresul hidric înainte să apară ca ofilire vizibilă."
+      },
+      use: {
+        ar: "جدولة الري بدقة، وتحديد المناطق التي تعاني عطشاً داخل الحقل قبل تضرر المحصول.",
+        en: "Precise irrigation scheduling and locating thirsty zones inside the field before the crop is damaged.",
+        it: "Programmare l'irrigazione con precisione e individuare le zone assetate del campo prima che la coltura venga danneggiata.",
+        ru: "Точное планирование полива и поиск зон, испытывающих нехватку воды внутри поля, до повреждения урожая.",
+        ro: "Programarea precisă a irigării și localizarea zonelor însetate din câmp înainte ca cultura să fie afectată."
+      }
+    },
+    ndwi: {
+      full: "Normalized Difference Water Index",
+      base: 0.12, spread: 0.30,
+      desc: {
+        ar: "مؤشر مخصص للمياه: يبرز المسطحات المائية والرطوبة العالية بوضوح، ويميزها عن الغطاء النباتي والتربة الجافة.",
+        en: "A water-focused index: it highlights open water and high moisture clearly, separating them from vegetation and dry soil.",
+        it: "Un indice dedicato all'acqua: evidenzia chiaramente specchi d'acqua e umidità elevata, distinguendoli dalla vegetazione e dal suolo secco.",
+        ru: "Индекс, ориентированный на воду: чётко выделяет открытую воду и высокую влажность, отделяя их от растительности и сухой почвы.",
+        ro: "Un indice dedicat apei: evidențiază clar apele deschise și umiditatea ridicată, separându-le de vegetație și de solul uscat."
+      },
+      use: {
+        ar: "رصد تجمعات المياه والفيضانات، متابعة قنوات الري والبرك، وتقييم رطوبة الحقل بعد الأمطار.",
+        en: "Monitoring water pooling and flooding, tracking irrigation canals and ponds, and assessing field moisture after rain.",
+        it: "Monitorare ristagni e allagamenti, seguire i canali di irrigazione e gli stagni e valutare l'umidità del campo dopo la pioggia.",
+        ru: "Мониторинг скоплений воды и затоплений, отслеживание оросительных каналов и прудов, оценка влажности поля после дождя.",
+        ro: "Monitorizarea acumulărilor de apă și a inundațiilor, urmărirea canalelor de irigare și a iazurilor și evaluarea umidității câmpului după ploaie."
+      }
+    },
+    evi2: {
+      full: "Two-band Enhanced Vegetation Index",
+      base: 0.55, spread: 0.28,
+      desc: {
+        ar: "مؤشر نباتي محسّن بنطاقين، مصمم لتقليل تأثير التربة والغلاف الجوي، ويحافظ على حساسيته في المناطق ذات الكتلة الحيوية العالية دون تشبع.",
+        en: "A two-band enhanced vegetation index designed to reduce soil and atmospheric effects, keeping its sensitivity in high-biomass areas without saturating.",
+        it: "Un indice di vegetazione migliorato a due bande, progettato per ridurre gli effetti del suolo e dell'atmosfera, mantenendo la sensibilità nelle aree ad alta biomassa senza saturarsi.",
+        ru: "Улучшенный двухдиапазонный индекс растительности, созданный для уменьшения влияния почвы и атмосферы; сохраняет чувствительность в зонах с высокой биомассой без насыщения.",
+        ro: "Un indice de vegetație îmbunătățit, cu două benzi, conceput pentru a reduce efectele solului și ale atmosferei, păstrându-și sensibilitatea în zonele cu biomasă ridicată, fără saturare."
+      },
+      use: {
+        ar: "مقارنة الحقول الكثيفة عبر المواسم والمناطق المختلفة بثبات أعلى من NDVI التقليدي.",
+        en: "Comparing dense fields across seasons and regions with greater stability than classic NDVI.",
+        it: "Confrontare campi densi tra stagioni e regioni diverse con maggiore stabilità rispetto all'NDVI classico.",
+        ru: "Сравнение густых полей между сезонами и регионами с большей стабильностью, чем у классического NDVI.",
+        ro: "Compararea câmpurilor dense între sezoane și regiuni, cu o stabilitate mai mare decât NDVI clasic."
+      }
+    }
+  };
+
+  var lang = "ar";
+  var currentIdx = "ndvi";
+  var canvas = document.getElementById("fieldCanvas");
+  var ctx = canvas.getContext("2d");
+  var stressInput = document.getElementById("stressRange");
+  var stressVal = document.getElementById("stressVal");
+
+  // Deterministic pseudo-noise field so the simulation is stable.
+  var grid = [], GW = 64, GH = 42, gx, gy;
+  function hash(x, y){ var n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); }
+  function smoothNoise(x, y){
+    var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    var a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+  for (gy = 0; gy < GH; gy++){
+    grid[gy] = [];
+    for (gx = 0; gx < GW; gx++){
+      var nx = gx / 7, ny = gy / 7;
+      var val = smoothNoise(nx, ny) * 0.65 + smoothNoise(nx * 2.3 + 40, ny * 2.3 + 40) * 0.35;
+      // A drier patch in one corner, like a real field problem zone.
+      var dx = (gx - GW * 0.78) / GW, dy = (gy - GH * 0.2) / GH;
+      val -= Math.max(0, 0.35 - Math.sqrt(dx * dx + dy * dy)) * 0.9;
+      grid[gy][gx] = Math.max(0, Math.min(1, val));
+    }
+  }
+
+  function colorFor(v){
+    // red (stressed) -> orange -> yellow -> light green -> deep green
+    var stops = [
+      [0.00, 178, 42, 32], [0.30, 224, 138, 46], [0.50, 232, 212, 77],
+      [0.70, 124, 194, 74], [1.00, 22, 110, 42]
+    ];
+    v = Math.max(0, Math.min(1, v));
+    for (var i = 1; i < stops.length; i++){
+      if (v <= stops[i][0]){
+        var p = stops[i - 1], n = stops[i], t = (v - p[0]) / (n[0] - p[0]);
+        return "rgb(" + Math.round(p[1] + (n[1] - p[1]) * t) + "," + Math.round(p[2] + (n[2] - p[2]) * t) + "," + Math.round(p[3] + (n[3] - p[3]) * t) + ")";
+      }
+    }
+    return "rgb(22,110,42)";
+  }
+
+  function drawField(){
+    var info = INDICES[currentIdx];
+    var stress = parseInt(stressInput.value, 10) / 100;
+    var cw = canvas.width / GW, ch = canvas.height / GH;
+    for (var y = 0; y < GH; y++){
+      for (var x = 0; x < GW; x++){
+        var v = info.base + (grid[y][x] - 0.5) * 2 * info.spread - stress * 0.42;
+        ctx.fillStyle = colorFor(v);
+        ctx.fillRect(Math.floor(x * cw), Math.floor(y * ch), Math.ceil(cw), Math.ceil(ch));
+      }
+    }
+    // Field boundary + canal line, like a GIS overlay.
+    ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 3;
+    ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+    ctx.strokeStyle = "rgba(70,140,200,.8)"; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(0, canvas.height * 0.62);
+    ctx.bezierCurveTo(canvas.width * 0.3, canvas.height * 0.55, canvas.width * 0.6, canvas.height * 0.7, canvas.width, canvas.height * 0.6);
+    ctx.stroke();
+  }
+
+  function setIndex(key){
+    currentIdx = key;
+    var info = INDICES[key];
+    document.getElementById("idxName").textContent = key.toUpperCase();
+    document.getElementById("idxFull").textContent = info.full;
+    document.getElementById("idxDesc").textContent = info.desc[lang];
+    document.getElementById("idxUse").textContent = info.use[lang];
+    var tabs = document.querySelectorAll(".idx-tab");
+    for (var i = 0; i < tabs.length; i++){
+      tabs[i].setAttribute("aria-selected", tabs[i].getAttribute("data-idx") === key ? "true" : "false");
+    }
+    drawField();
+  }
+
+  var tabBtns = document.querySelectorAll(".idx-tab");
+  for (var i = 0; i < tabBtns.length; i++){
+    tabBtns[i].addEventListener("click", function(){ setIndex(this.getAttribute("data-idx")); });
+  }
+  stressInput.addEventListener("input", function(){
+    stressVal.textContent = this.value + "%";
+    drawField();
+  });
+  drawField();
+
+  /* ---------- Language toggle (Arabic default, English dictionary) ---------- */
+  var EN = {
+    nav_overview: "Overview", nav_how: "How it works", nav_indices: "Indices", nav_crops: "Crops",
+    nav_home: "← Home", nav_journey: "Journey", nav_access: "For Investors", nav_contact: "Contact",
+    hero_sub: "A hybrid agricultural intelligence platform for crop monitoring and decision support",
+    hero_lead: "The platform combines satellite remote sensing (Sentinel-2, Sentinel-1 and climate data via Google Earth Engine) with offline drone imagery and GeoTIFF analysis, giving farmers and engineers an accurate picture of crop health and moisture — anywhere, at any level of connectivity.",
+    chip_hybrid: "<b>Hybrid:</b> works Online & Offline",
+    chip_reports: "PDF reports & GIS maps",
+    cta_demo: "Request a live demo", cta_site: "Visit the platform website",
+    stat_indices: "spectral indices for vegetation, moisture & water",
+    stat_modules: "analysis modules: 5 crops + soil + universal engine",
+    stat_modes: "operating modes: online and fully offline",
+    stat_exports: "output formats: PDF, GeoJSON, KML/KMZ & Shapefile",
+    ov_title: "Why AGRI-EYE TRIO K?",
+    ov_text: "In many farming regions, internet connectivity is weak or intermittent — while irrigation, fertilization and harvest decisions cannot wait. The platform was built to close that gap: advanced satellite analysis when a connection is available, and full local analysis when it is not.",
+    ov_c1t: "Continuous satellite monitoring",
+    ov_c1p: "Sentinel-2 optical imagery and cloud-penetrating Sentinel-1 radar, together with climate data, track crop growth and flag stress early across the whole field.",
+    ov_c2t: "Fully independent of connectivity",
+    ov_c2p: "A local analysis engine processes drone imagery and GeoTIFF files on the device itself, working in remote fields and low-coverage areas with no external server.",
+    ov_c3t: "Documented, shareable decisions",
+    ov_c3p: "Every analysis becomes a professional PDF report and standard GIS maps, ready to share with the farmer, management, or research bodies.",
+    how_title: "Two engines in one platform",
+    how_text: "Two complementary modes cover the full analysis cycle: from drawing field boundaries, to computing indices, to issuing the report.",
+    how_on_t: "Online mode — satellite sensing",
+    how_on_p: "Through Google Earth Engine, the platform reaches the satellite and climate archives in real time.",
+    how_on_1: "<b>Sentinel-2:</b> multispectral optical imagery for vegetation indices",
+    how_on_2: "<b>Sentinel-1:</b> SAR radar that works at night and through clouds for moisture and structure",
+    how_on_3: "<b>Climate data:</b> weather context for every analysis period",
+    how_on_4: "<b>GIS field mapping:</b> draw and manage field boundaries on the map",
+    how_off_t: "Offline mode — local analysis",
+    how_off_p: "A standalone local engine processes data directly on the user's device, sending no file anywhere.",
+    how_off_1: "<b>Drone imagery:</b> analysis of high-resolution aerial field photos",
+    how_off_2: "<b>GeoTIFF files:</b> geographic raster processing and index computation",
+    how_off_3: "<b>Full privacy:</b> field data never leaves the device",
+    how_off_4: "<b>Same outputs:</b> reports and maps identical to online mode",
+    idx_title: "Spectral index explorer",
+    idx_text: "Five core indices read crop condition from the light it reflects. Pick an index and move the stress slider to see how the field map changes.",
+    scale_low: "Weak / stressed", scale_high: "Healthy / dense",
+    stress_lbl: "Field stress level", idx_use_lbl: "When is it used?",
+    sim_note: "An illustrative simulation of how the index is displayed inside the platform — not real field data.",
+    crop_title: "Specialized modules for every crop",
+    crop_text: "Each crop has different thresholds and growth stages, so the platform ships tuned modules per crop, plus soil analysis and a universal engine for any other crop.",
+    crop_wheat: "Wheat",
+    crop_corn: "Corn", crop_corn_p: "Tracking canopy density and moisture through the fast, water-sensitive growth stages.",
+    crop_potato: "Potato", crop_potato_p: "Monitoring canopy health and detecting water stress and disease before they become visible.",
+    crop_peanut: "Peanut", crop_peanut_p: "Following soil coverage and dense ground-canopy growth across the season.",
+    crop_olive: "Olive",
+    crop_soil: "Soil analysis", crop_soil_p: "Reading soil and surface-moisture indicators to support fertilization and irrigation decisions.",
+    crop_uni: "Universal Engine — any crop",
+    crop_uni_p: "For any unlisted crop: the engine applies the same spectral indices with adjustable parameters, extending analysis to new crops without rebuilding the platform.",
+    out_title: "Outputs ready for field and research work",
+    out_text: "Analysis results do not stay inside the app; they leave in standard formats that plug into any GIS or farm-management workflow.",
+    out_pdf_t: "Professional reports", out_pdf_p: "An illustrated report with maps, indices and statistics, ready to print and share with the farmer or management.",
+    out_geo_t: "Open web data", out_geo_p: "Field boundaries and analysis results in a lightweight format that integrates with web apps and interactive maps.",
+    out_kml_t: "Instant view in Google Earth", out_kml_p: "Open your results directly in Google Earth to present them to any party without specialized software.",
+    out_shp_t: "Shapefile for GIS tools", out_shp_p: "The standard format for professional GIS software such as QGIS and ArcGIS.",
+    jr_title: "Development journey",
+    jr_text: "From research scripts to a complete multi-platform product — a documented evolution, step by step.",
+    jr_1t: "Google Earth Engine scripts",
+    jr_1p: "The start: JavaScript scripts on the Earth Engine platform analyzing Sentinel imagery and computing indices for wheat, potato and corn — the platform's core, published in the public GitHub repository.",
+    jr_2t: "A complete Windows application",
+    jr_2p: "The scripts grew into a full desktop app with a local engine for drone and GeoTIFF analysis, a multilingual interface and PDF reports — applied in practice to farm analyses in Italy.",
+    jr_3t: "Mobile version", jr_dev: "In development",
+    jr_3p: "An Android version with the same analysis engine and guided field-scanning stages, taking the platform from the office straight into the field.",
+    tech_title: "Technology stack",
+    acc_title: "Access & demonstration",
+    acc_text: "The platform is a real product under active development, and protecting its intellectual property is part of its business model. Access therefore runs through live demonstration and contracts — not public trial copies.",
+    acc_1t: "Live demo on request", acc_1p: "The developer presents the platform himself in a direct meeting or video call, answering technical and commercial questions during the demo.",
+    acc_2t: "No public trial copy", acc_2p: "There is no public download or trial of the app at this stage; full access follows a clear agreement between the parties.",
+    acc_3t: "Source code under contract", acc_3p: "Source-code acquisition or licensing is available to investors and companies under a signed contract that protects both parties' rights.",
+    ct_title: "Developer & contact",
+    ct_name: "Khaled Albakour",
+    ct_bio: "Founder of KM COMPANY and creator of AGRI-EYE TRIO K. A specialist in GIS, remote sensing and web/desktop application development, working to turn satellite and drone data into practical decision tools for farmers and engineers.",
+    ct_email: "Email", ct_platform: "AGRI-EYE platform website",
+    ft_by: "Built by",
+    ft_credits: "Field, drone and olive photos are illustrative images from Pexels and open sources — real app screenshots are shown during the live demo."
+  ,
+    qr_title: "The official AGRI-EYE website",
+    qr_caption: "Scan the QR code with your phone camera to visit the platform website directly."
+  };
+
+  var IT = {
+    nav_overview: "Panoramica", nav_how: "Come funziona", nav_indices: "Indici", nav_crops: "Colture",
+    nav_home: "← Pagina principale", nav_journey: "Percorso", nav_access: "Per gli investitori", nav_contact: "Contatti",
+    hero_sub: "Una piattaforma ibrida di intelligenza agricola per il monitoraggio delle colture e il supporto alle decisioni",
+    hero_lead: "La piattaforma combina il telerilevamento satellitare (Sentinel-2, Sentinel-1 e dati climatici tramite Google Earth Engine) con l'analisi offline di immagini da drone e file GeoTIFF, offrendo ad agricoltori e tecnici un quadro preciso della salute e dell'umidità delle colture — ovunque, con qualsiasi livello di connettività.",
+    chip_hybrid: "<b>Ibrida:</b> funziona Online e Offline",
+    chip_reports: "Report PDF e mappe GIS",
+    cta_demo: "Richiedi una demo dal vivo", cta_site: "Visita il sito della piattaforma",
+    stat_indices: "indici spettrali per vegetazione, umidità e acqua",
+    stat_modules: "moduli di analisi: 5 colture + suolo + motore universale",
+    stat_modes: "modalità operative: online e completamente offline",
+    stat_exports: "formati di output: PDF, GeoJSON, KML/KMZ e Shapefile",
+    ov_title: "Perché AGRI-EYE TRIO K?",
+    ov_text: "In molte aree agricole la connessione a Internet è debole o intermittente, mentre le decisioni su irrigazione, fertilizzazione e raccolta non possono aspettare. La piattaforma è nata per colmare questo divario: analisi satellitare avanzata quando la connessione è disponibile e analisi locale completa quando non lo è.",
+    ov_c1t: "Monitoraggio satellitare continuo",
+    ov_c1p: "Le immagini ottiche Sentinel-2 e il radar Sentinel-1, che penetra le nuvole, insieme ai dati climatici, permettono di seguire la crescita delle colture e di individuare precocemente lo stress su tutto il campo.",
+    ov_c2t: "Totalmente indipendente dalla connessione",
+    ov_c2p: "Un motore di analisi locale elabora immagini da drone e file GeoTIFF direttamente sul dispositivo, funzionando in campi remoti e zone con scarsa copertura senza alcun server esterno.",
+    ov_c3t: "Decisioni documentate e condivisibili",
+    ov_c3p: "Ogni analisi diventa un report PDF professionale e mappe GIS standard, pronti da condividere con l'agricoltore, la direzione o gli enti di ricerca.",
+    how_title: "Due motori in un'unica piattaforma",
+    how_text: "Due modalità complementari coprono l'intero ciclo di analisi: dalla delimitazione del campo, al calcolo degli indici, alla generazione del report.",
+    how_on_t: "Modalità online — telerilevamento satellitare",
+    how_on_p: "Tramite Google Earth Engine, la piattaforma accede in tempo reale agli archivi satellitari e climatici.",
+    how_on_1: "<b>Sentinel-2:</b> immagini ottiche multispettrali per gli indici di vegetazione",
+    how_on_2: "<b>Sentinel-1:</b> radar SAR attivo di notte e attraverso le nuvole, per umidità e struttura",
+    how_on_3: "<b>Dati climatici:</b> contesto meteorologico per ogni periodo di analisi",
+    how_on_4: "<b>Mappatura GIS dei campi:</b> disegna e gestisci i confini dei campi sulla mappa",
+    how_off_t: "Modalità offline — analisi locale",
+    how_off_p: "Un motore locale autonomo elabora i dati direttamente sul dispositivo dell'utente, senza inviare alcun file all'esterno.",
+    how_off_1: "<b>Immagini da drone:</b> analisi di foto aeree ad alta risoluzione del campo",
+    how_off_2: "<b>File GeoTIFF:</b> elaborazione di raster geografici e calcolo degli indici",
+    how_off_3: "<b>Privacy totale:</b> i dati del campo non lasciano mai il dispositivo",
+    how_off_4: "<b>Stessi output:</b> report e mappe identici alla modalità online",
+    idx_title: "Esploratore degli indici spettrali",
+    idx_text: "Cinque indici fondamentali leggono lo stato della coltura dalla luce che riflette. Scegli un indice e muovi il cursore dello stress per vedere come cambia la mappa del campo.",
+    scale_low: "Debole / stressato", scale_high: "Sano / denso",
+    stress_lbl: "Livello di stress del campo", idx_use_lbl: "Quando si usa?",
+    sim_note: "Simulazione illustrativa di come l'indice viene visualizzato nella piattaforma — non sono dati reali di campo.",
+    crop_title: "Moduli specializzati per ogni coltura",
+    crop_text: "Ogni coltura ha soglie e fasi di crescita diverse; per questo la piattaforma include moduli calibrati per ciascuna coltura, oltre all'analisi del suolo e a un motore universale per qualsiasi altra coltura.",
+    crop_wheat: "Grano",
+    crop_corn: "Mais", crop_corn_p: "Monitoraggio della densità della chioma e dell'umidità durante le fasi di crescita rapida, sensibili alla carenza idrica.",
+    crop_potato: "Patata", crop_potato_p: "Monitoraggio della salute della chioma e rilevamento di stress idrico e malattie prima che diventino visibili.",
+    crop_peanut: "Arachide", crop_peanut_p: "Monitoraggio della copertura del suolo e della crescita della densa chioma a terra durante la stagione.",
+    crop_olive: "Olivo",
+    crop_soil: "Analisi del suolo", crop_soil_p: "Lettura degli indicatori del suolo e dell'umidità superficiale per supportare le decisioni di fertilizzazione e irrigazione.",
+    crop_uni: "Motore universale — qualsiasi coltura",
+    crop_uni_p: "Per qualsiasi coltura non elencata: il motore applica gli stessi indici spettrali con parametri regolabili, estendendo l'analisi a nuove colture senza ricostruire la piattaforma.",
+    out_title: "Output pronti per il lavoro sul campo e la ricerca",
+    out_text: "I risultati dell'analisi non restano dentro l'app: escono in formati standard che si integrano con qualsiasi flusso di lavoro GIS o di gestione aziendale.",
+    out_pdf_t: "Report professionali", out_pdf_p: "Un report illustrato con mappe, indici e statistiche, pronto da stampare e condividere con l'agricoltore o la direzione.",
+    out_geo_t: "Dati aperti per il web", out_geo_p: "Confini dei campi e risultati di analisi in un formato leggero che si integra con app web e mappe interattive.",
+    out_kml_t: "Visualizzazione immediata in Google Earth", out_kml_p: "Apri i tuoi risultati direttamente in Google Earth per presentarli a chiunque senza software specializzati.",
+    out_shp_t: "Shapefile per strumenti GIS", out_shp_p: "Il formato standard per i software GIS professionali come QGIS e ArcGIS.",
+    jr_title: "Percorso di sviluppo",
+    jr_text: "Da script di ricerca a un prodotto completo multipiattaforma — un'evoluzione documentata, passo dopo passo.",
+    jr_1t: "Script su Google Earth Engine",
+    jr_1p: "L'inizio: script JavaScript sulla piattaforma Earth Engine per analizzare le immagini Sentinel e calcolare gli indici per grano, patata e mais — il nucleo della piattaforma, pubblicato nel repository GitHub pubblico.",
+    jr_2t: "Un'applicazione Windows completa",
+    jr_2p: "Gli script sono diventati un'applicazione desktop completa, con un motore locale per l'analisi di immagini da drone e GeoTIFF, un'interfaccia multilingue e report PDF — applicata concretamente ad analisi di aziende agricole in Italia.",
+    jr_3t: "Versione mobile", jr_dev: "In sviluppo",
+    jr_3p: "Una versione Android con lo stesso motore di analisi e fasi guidate di scansione sul campo, per portare la piattaforma dall'ufficio direttamente in campo.",
+    tech_title: "Tecnologie utilizzate",
+    acc_title: "Accesso e dimostrazione",
+    acc_text: "La piattaforma è un prodotto reale in sviluppo attivo, e la tutela della sua proprietà intellettuale fa parte del suo modello di business. L'accesso avviene quindi tramite dimostrazione dal vivo e contratti, non tramite copie di prova pubbliche.",
+    acc_1t: "Demo dal vivo su richiesta", acc_1p: "Lo sviluppatore presenta personalmente la piattaforma in una riunione diretta o in videochiamata, rispondendo alle domande tecniche e commerciali durante la demo.",
+    acc_2t: "Nessuna copia di prova pubblica", acc_2p: "In questa fase non esiste un download o una prova pubblica dell'app; l'accesso completo segue un accordo chiaro tra le parti.",
+    acc_3t: "Codice sorgente su contratto", acc_3p: "L'acquisizione o la licenza del codice sorgente è disponibile per investitori e aziende con un contratto firmato che tutela i diritti di entrambe le parti.",
+    ct_title: "Sviluppatore e contatti",
+    ct_name: "Khaled Albakour",
+    ct_bio: "Fondatore di KM COMPANY e creatore di AGRI-EYE TRIO K. Specialista in GIS, telerilevamento e sviluppo di applicazioni web e desktop, lavora per trasformare i dati satellitari e da drone in strumenti decisionali pratici per agricoltori e tecnici.",
+    ct_email: "Email", ct_platform: "Sito della piattaforma AGRI-EYE",
+    qr_title: "Il sito ufficiale di AGRI-EYE",
+    qr_caption: "Scansiona il codice QR con la fotocamera del telefono per visitare direttamente il sito della piattaforma.",
+    ft_by: "Sviluppato da",
+    ft_credits: "Le foto di campi, drone e uliveto sono immagini illustrative da Pexels e fonti aperte — gli screenshot reali dell'app vengono mostrati solo durante la demo dal vivo."
+  };
+
+  var RU = {
+    nav_overview: "Обзор", nav_how: "Как это работает", nav_indices: "Индексы", nav_crops: "Культуры",
+    nav_home: "← Главная", nav_journey: "Разработка", nav_access: "Инвесторам", nav_contact: "Контакты",
+    hero_sub: "Гибридная платформа сельскохозяйственного интеллекта для мониторинга посевов и поддержки решений",
+    hero_lead: "Платформа объединяет спутниковое дистанционное зондирование (Sentinel-2, Sentinel-1 и климатические данные через Google Earth Engine) с офлайн-анализом снимков дронов и файлов GeoTIFF, давая фермеру и инженеру точную картину здоровья посевов и влажности — в любом месте и при любом уровне связи.",
+    chip_hybrid: "<b>Гибрид:</b> работает Online и Offline",
+    chip_reports: "Отчёты PDF и карты GIS",
+    cta_demo: "Запросить живую демонстрацию", cta_site: "Перейти на сайт платформы",
+    stat_indices: "спектральных индексов растительности, влажности и воды",
+    stat_modules: "модулей анализа: 5 культур + почва + универсальный движок",
+    stat_modes: "режима работы: онлайн и полностью офлайн",
+    stat_exports: "форматов вывода: PDF, GeoJSON, KML/KMZ и Shapefile",
+    ov_title: "Почему AGRI-EYE TRIO K?",
+    ov_text: "Во многих сельскохозяйственных регионах интернет слабый или нестабильный, а решения о поливе, внесении удобрений и уборке урожая ждать не могут. Платформа создана, чтобы закрыть этот разрыв: продвинутый спутниковый анализ при наличии связи и полный локальный анализ при её отсутствии.",
+    ov_c1t: "Непрерывный спутниковый мониторинг",
+    ov_c1p: "Оптические снимки Sentinel-2 и радар Sentinel-1, проникающий сквозь облака, вместе с климатическими данными позволяют отслеживать рост посевов и рано выявлять стресс по всему полю.",
+    ov_c2t: "Полная независимость от связи",
+    ov_c2p: "Локальный движок анализа обрабатывает снимки дронов и файлы GeoTIFF прямо на устройстве, работая на удалённых полях и в зонах слабого покрытия без внешнего сервера.",
+    ov_c3t: "Документированные решения, которыми можно делиться",
+    ov_c3p: "Каждый анализ превращается в профессиональный PDF-отчёт и стандартные карты GIS, готовые для передачи фермеру, руководству или исследовательским организациям.",
+    how_title: "Два движка в одной платформе",
+    how_text: "Два взаимодополняющих режима покрывают весь цикл анализа: от отрисовки границ поля до расчёта индексов и выпуска отчёта.",
+    how_on_t: "Онлайн-режим — спутниковое зондирование",
+    how_on_p: "Через Google Earth Engine платформа в реальном времени получает доступ к спутниковым и климатическим архивам.",
+    how_on_1: "<b>Sentinel-2:</b> мультиспектральные оптические снимки для индексов растительности",
+    how_on_2: "<b>Sentinel-1:</b> радар SAR, работающий ночью и сквозь облака, для влажности и структуры",
+    how_on_3: "<b>Климатические данные:</b> погодный контекст для каждого периода анализа",
+    how_on_4: "<b>Картографирование полей GIS:</b> отрисовка и управление границами полей на карте",
+    how_off_t: "Офлайн-режим — локальный анализ",
+    how_off_p: "Автономный локальный движок обрабатывает данные прямо на устройстве пользователя, не отправляя файлы наружу.",
+    how_off_1: "<b>Снимки дронов:</b> анализ аэрофотоснимков поля высокого разрешения",
+    how_off_2: "<b>Файлы GeoTIFF:</b> обработка географических растров и расчёт индексов",
+    how_off_3: "<b>Полная конфиденциальность:</b> данные поля не покидают устройство",
+    how_off_4: "<b>Те же результаты:</b> отчёты и карты, идентичные онлайн-режиму",
+    idx_title: "Исследователь спектральных индексов",
+    idx_text: "Пять основных индексов считывают состояние посевов по отражаемому ими свету. Выберите индекс и двигайте ползунок стресса, чтобы увидеть, как меняется карта поля.",
+    scale_low: "Слабый / в стрессе", scale_high: "Здоровый / густой",
+    stress_lbl: "Уровень стресса поля", idx_use_lbl: "Когда используется?",
+    sim_note: "Иллюстративная симуляция отображения индекса внутри платформы — не реальные данные поля.",
+    crop_title: "Специализированные модули для каждой культуры",
+    crop_text: "У каждой культуры свои пороги и фазы роста, поэтому платформа включает настроенные модули для каждой культуры, а также анализ почвы и универсальный движок для любой другой культуры.",
+    crop_wheat: "Пшеница",
+    crop_corn: "Кукуруза", crop_corn_p: "Отслеживание густоты покрова и влажности в фазах быстрого роста, чувствительных к нехватке воды.",
+    crop_potato: "Картофель", crop_potato_p: "Мониторинг здоровья ботвы и выявление водного стресса и болезней до их видимых проявлений.",
+    crop_peanut: "Арахис", crop_peanut_p: "Отслеживание покрытия почвы и роста густого наземного покрова в течение сезона.",
+    crop_olive: "Олива",
+    crop_soil: "Анализ почвы", crop_soil_p: "Считывание показателей почвы и поверхностной влажности для поддержки решений об удобрениях и поливе.",
+    crop_uni: "Универсальный движок — любая культура",
+    crop_uni_p: "Для любой культуры, не входящей в список: движок применяет те же спектральные индексы с настраиваемыми параметрами, расширяя анализ на новые культуры без перестройки платформы.",
+    out_title: "Результаты, готовые для полевой и исследовательской работы",
+    out_text: "Результаты анализа не остаются внутри приложения: они выводятся в стандартных форматах, которые встраиваются в любой рабочий процесс GIS или управления фермой.",
+    out_pdf_t: "Профессиональные отчёты", out_pdf_p: "Иллюстрированный отчёт с картами, индексами и статистикой, готовый к печати и передаче фермеру или руководству.",
+    out_geo_t: "Открытые данные для веба", out_geo_p: "Границы полей и результаты анализа в лёгком формате, который интегрируется с веб-приложениями и интерактивными картами.",
+    out_kml_t: "Мгновенный просмотр в Google Earth", out_kml_p: "Открывайте результаты прямо в Google Earth, чтобы показать их любой стороне без специализированного программного обеспечения.",
+    out_shp_t: "Shapefile для GIS-инструментов", out_shp_p: "Стандартный формат профессионального GIS-ПО, такого как QGIS и ArcGIS.",
+    jr_title: "Путь разработки",
+    jr_text: "От исследовательских скриптов до полноценного мультиплатформенного продукта — документированная эволюция, шаг за шагом.",
+    jr_1t: "Скрипты Google Earth Engine",
+    jr_1p: "Начало: скрипты JavaScript на платформе Earth Engine, анализирующие снимки Sentinel и рассчитывающие индексы для пшеницы, картофеля и кукурузы, — ядро платформы, опубликованное в открытом репозитории GitHub.",
+    jr_2t: "Полноценное приложение для Windows",
+    jr_2p: "Скрипты выросли в полное настольное приложение с локальным движком анализа снимков дронов и GeoTIFF, многоязычным интерфейсом и PDF-отчётами — и были применены на практике при анализе ферм в Италии.",
+    jr_3t: "Мобильная версия", jr_dev: "В разработке",
+    jr_3p: "Версия для Android с тем же движком анализа и пошаговыми этапами полевого сканирования, переносящая платформу из офиса прямо в поле.",
+    tech_title: "Используемые технологии",
+    acc_title: "Доступ и демонстрация",
+    acc_text: "Платформа — реальный продукт в активной разработке, и защита её интеллектуальной собственности — часть её бизнес-модели. Поэтому доступ осуществляется через живую демонстрацию и договоры, а не через публичные пробные копии.",
+    acc_1t: "Живая демонстрация по запросу", acc_1p: "Разработчик лично представляет платформу на очной встрече или по видеосвязи, отвечая на технические и коммерческие вопросы во время демонстрации.",
+    acc_2t: "Нет публичной пробной копии", acc_2p: "На этом этапе нет публичной загрузки или пробы приложения; полный доступ следует за чётким соглашением между сторонами.",
+    acc_3t: "Исходный код по договору", acc_3p: "Приобретение или лицензирование исходного кода доступно инвесторам и компаниям по подписанному договору, защищающему права обеих сторон.",
+    ct_title: "Разработчик и контакты",
+    ct_name: "Халед Альбакур",
+    ct_bio: "Основатель KM COMPANY и создатель AGRI-EYE TRIO K. Специалист по GIS, дистанционному зондированию и разработке веб- и настольных приложений; работает над превращением спутниковых и дронных данных в практические инструменты принятия решений для фермеров и инженеров.",
+    ct_email: "Электронная почта", ct_platform: "Сайт платформы AGRI-EYE",
+    qr_title: "Официальный сайт AGRI-EYE",
+    qr_caption: "Отсканируйте QR-код камерой телефона, чтобы сразу перейти на сайт платформы.",
+    ft_by: "Разработано:",
+    ft_credits: "Фотографии полей, дрона и оливок — иллюстративные изображения с Pexels и открытых источников; настоящие скриншоты приложения показываются только во время живой демонстрации."
+  };
+
+  var RO = {
+    nav_overview: "Prezentare", nav_how: "Cum funcționează", nav_indices: "Indici", nav_crops: "Culturi",
+    nav_home: "← Pagina principală", nav_journey: "Parcurs", nav_access: "Pentru investitori", nav_contact: "Contact",
+    hero_sub: "O platformă hibridă de inteligență agricolă pentru monitorizarea culturilor și sprijinirea deciziilor",
+    hero_lead: "Platforma combină teledetecția prin satelit (Sentinel-2, Sentinel-1 și date climatice prin Google Earth Engine) cu analiza offline a imaginilor de dronă și a fișierelor GeoTIFF, oferind fermierului și inginerului o imagine precisă a sănătății și umidității culturilor — oriunde, la orice nivel de conectivitate.",
+    chip_hybrid: "<b>Hibrid:</b> funcționează Online și Offline",
+    chip_reports: "Rapoarte PDF și hărți GIS",
+    cta_demo: "Solicită o demonstrație live", cta_site: "Vizitează site-ul platformei",
+    stat_indices: "indici spectrali pentru vegetație, umiditate și apă",
+    stat_modules: "module de analiză: 5 culturi + sol + motor universal",
+    stat_modes: "moduri de funcționare: online și complet offline",
+    stat_exports: "formate de ieșire: PDF, GeoJSON, KML/KMZ și Shapefile",
+    ov_title: "De ce AGRI-EYE TRIO K?",
+    ov_text: "În multe regiuni agricole, conexiunea la internet este slabă sau intermitentă, în timp ce deciziile privind irigarea, fertilizarea și recoltarea nu pot aștepta. Platforma a fost creată pentru a închide acest decalaj: analiză satelitară avansată atunci când există conexiune și analiză locală completă atunci când nu există.",
+    ov_c1t: "Monitorizare satelitară continuă",
+    ov_c1p: "Imaginile optice Sentinel-2 și radarul Sentinel-1, care pătrunde prin nori, împreună cu datele climatice, permit urmărirea creșterii culturilor și detectarea timpurie a stresului pe întregul câmp.",
+    ov_c2t: "Complet independent de conexiune",
+    ov_c2p: "Un motor local de analiză procesează imaginile de dronă și fișierele GeoTIFF direct pe dispozitiv, funcționând în câmpuri îndepărtate și zone cu acoperire slabă, fără niciun server extern.",
+    ov_c3t: "Decizii documentate și ușor de partajat",
+    ov_c3p: "Fiecare analiză devine un raport PDF profesional și hărți GIS standard, gata de partajat cu fermierul, conducerea sau instituțiile de cercetare.",
+    how_title: "Două motoare într-o singură platformă",
+    how_text: "Două moduri complementare acoperă întregul ciclu de analiză: de la trasarea limitelor câmpului, la calcularea indicilor, până la emiterea raportului.",
+    how_on_t: "Modul online — teledetecție prin satelit",
+    how_on_p: "Prin Google Earth Engine, platforma accesează în timp real arhivele satelitare și climatice.",
+    how_on_1: "<b>Sentinel-2:</b> imagini optice multispectrale pentru indicii de vegetație",
+    how_on_2: "<b>Sentinel-1:</b> radar SAR care funcționează noaptea și prin nori, pentru umiditate și structură",
+    how_on_3: "<b>Date climatice:</b> context meteorologic pentru fiecare perioadă de analiză",
+    how_on_4: "<b>Cartografiere GIS a câmpurilor:</b> trasează și gestionează limitele câmpurilor pe hartă",
+    how_off_t: "Modul offline — analiză locală",
+    how_off_p: "Un motor local autonom procesează datele direct pe dispozitivul utilizatorului, fără a trimite niciun fișier în exterior.",
+    how_off_1: "<b>Imagini de dronă:</b> analiza fotografiilor aeriene de înaltă rezoluție ale câmpului",
+    how_off_2: "<b>Fișiere GeoTIFF:</b> procesarea rasterelor geografice și calcularea indicilor",
+    how_off_3: "<b>Confidențialitate totală:</b> datele câmpului nu părăsesc niciodată dispozitivul",
+    how_off_4: "<b>Aceleși rezultate:</b> rapoarte și hărți identice cu modul online",
+    idx_title: "Exploratorul indicilor spectrali",
+    idx_text: "Cinci indici de bază citesc starea culturii din lumina pe care o reflectă. Alege un indice și mișcă cursorul de stres pentru a vedea cum se schimbă harta câmpului.",
+    scale_low: "Slab / stresat", scale_high: "Sănătos / dens",
+    stress_lbl: "Nivelul de stres al câmpului", idx_use_lbl: "Când se folosește?",
+    sim_note: "O simulare ilustrativă a modului în care indicele este afișat în platformă — nu sunt date reale de câmp.",
+    crop_title: "Module specializate pentru fiecare cultură",
+    crop_text: "Fiecare cultură are praguri și faze de creștere diferite, așa că platforma include module calibrate pentru fiecare cultură, plus analiza solului și un motor universal pentru orice altă cultură.",
+    crop_wheat: "Grâu",
+    crop_corn: "Porumb", crop_corn_p: "Urmărirea densității coronamentului și a umidității în fazele de creștere rapidă, sensibile la lipsa apei.",
+    crop_potato: "Cartof", crop_potato_p: "Monitorizarea sănătății coronamentului și detectarea stresului hidric și a bolilor înainte să devină vizibile.",
+    crop_peanut: "Arahide", crop_peanut_p: "Urmărirea acoperirii solului și a creșterii coronamentului dens de la sol pe parcursul sezonului.",
+    crop_olive: "Măslin",
+    crop_soil: "Analiza solului", crop_soil_p: "Citirea indicatorilor solului și ai umidității de suprafață pentru a sprijini deciziile de fertilizare și irigare.",
+    crop_uni: "Motor universal — orice cultură",
+    crop_uni_p: "Pentru orice cultură nelistată: motorul aplică aceiași indici spectrali cu parametri reglabili, extinzând analiza la culturi noi fără a reconstrui platforma.",
+    out_title: "Rezultate gata pentru munca de teren și cercetare",
+    out_text: "Rezultatele analizei nu rămân în aplicație: ies în formate standard care se integrează în orice flux de lucru GIS sau de management al fermei.",
+    out_pdf_t: "Rapoarte profesionale", out_pdf_p: "Un raport ilustrat cu hărți, indici și statistici, gata de tipărit și partajat cu fermierul sau conducerea.",
+    out_geo_t: "Date deschise pentru web", out_geo_p: "Limitele câmpurilor și rezultatele analizei într-un format ușor, care se integrează cu aplicațiile web și hărțile interactive.",
+    out_kml_t: "Vizualizare instantă în Google Earth", out_kml_p: "Deschide rezultatele direct în Google Earth pentru a le prezenta oricui, fără software specializat.",
+    out_shp_t: "Shapefile pentru instrumente GIS", out_shp_p: "Formatul standard pentru software GIS profesional precum QGIS și ArcGIS.",
+    jr_title: "Parcursul dezvoltării",
+    jr_text: "De la scripturi de cercetare la un produs complet, multiplataformă — o evoluție documentată, pas cu pas.",
+    jr_1t: "Scripturi Google Earth Engine",
+    jr_1p: "Începutul: scripturi JavaScript pe platforma Earth Engine care analizează imaginile Sentinel și calculează indici pentru grâu, cartof și porumb — nucleul platformei, publicat în depozitul public GitHub.",
+    jr_2t: "O aplicație Windows completă",
+    jr_2p: "Scripturile au devenit o aplicație desktop completă, cu motor local pentru analiza imaginilor de dronă și GeoTIFF, interfață multilingvă și rapoarte PDF — aplicată practic la analize de ferme din Italia.",
+    jr_3t: "Versiunea mobilă", jr_dev: "În dezvoltare",
+    jr_3p: "O versiune Android cu același motor de analiză și etape ghidate de scanare în teren, care duce platforma din birou direct în câmp.",
+    tech_title: "Tehnologii utilizate",
+    acc_title: "Acces și demonstrație",
+    acc_text: "Platforma este un produs real, în dezvoltare activă, iar protejarea proprietății sale intelectuale face parte din modelul său de afaceri. De aceea, accesul se face prin demonstrație live și contracte, nu prin copii publice de probă.",
+    acc_1t: "Demonstrație live la cerere", acc_1p: "Dezvoltatorul prezintă personal platforma într-o întâlnire directă sau printr-un apel video, răspunzând la întrebări tehnice și comerciale în timpul demonstrației.",
+    acc_2t: "Fără copie publică de probă", acc_2p: "În această etapă nu există descărcare sau probă publică a aplicației; accesul complet urmează unui acord clar între părți.",
+    acc_3t: "Cod sursă prin contract", acc_3p: "Achiziția sau licențierea codului sursă este disponibilă investitorilor și companiilor printr-un contract semnat care protejează drepturile ambelor părți.",
+    ct_title: "Dezvoltator și contact",
+    ct_name: "Khaled Albakour",
+    ct_bio: "Fondator al KM COMPANY și creator al AGRI-EYE TRIO K. Specialist în GIS, teledetecție și dezvoltarea de aplicații web și desktop, lucrează pentru a transforma datele satelitare și de dronă în instrumente practice de decizie pentru fermieri și ingineri.",
+    ct_email: "E-mail", ct_platform: "Site-ul platformei AGRI-EYE",
+    qr_title: "Site-ul oficial AGRI-EYE",
+    qr_caption: "Scanează codul QR cu camera telefonului pentru a vizita direct site-ul platformei.",
+    ft_by: "Dezvoltat de",
+    ft_credits: "Fotografiile cu câmpuri, dronă și măslini sunt imagini ilustrative de la Pexels și din surse deschise — capturile reale ale aplicației sunt prezentate doar în timpul demonstrației live."
+  };
+
+  var TITLES = {
+    ar: "AGRI-EYE TRIO K — منصة الذكاء الزراعي والاستشعار عن بُعد",
+    en: "AGRI-EYE TRIO K — Agricultural Intelligence & Remote Sensing Platform",
+    it: "AGRI-EYE TRIO K — Piattaforma di intelligenza agricola e telerilevamento",
+    ru: "AGRI-EYE TRIO K — Платформа сельскохозяйственного интеллекта и дистанционного зондирования",
+    ro: "AGRI-EYE TRIO K — Platformă de inteligență agricolă și teledetecție"
+  };
+
+  var DICTS = { en: EN, it: IT, ru: RU, ro: RO };
+  var originals = {};
+  var langSel = document.getElementById("langSel");
+  function applyLang(next){
+    if (!DICTS[next] && next !== "ar") next = "ar";
+    lang = next;
+    var dict = DICTS[next];
+    var els = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < els.length; i++){
+      var key = els[i].getAttribute("data-i18n");
+      if (!(key in originals)) originals[key] = els[i].innerHTML;
+      els[i].innerHTML = (dict && dict[key]) ? dict[key] : originals[key];
+    }
+    document.documentElement.lang = next;
+    document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
+    document.title = TITLES[next] || TITLES.ar;
+    if (langSel.value !== next) langSel.value = next;
+    setIndex(currentIdx);
+  }
+  langSel.addEventListener("change", function(){ applyLang(this.value); });
+
+  /* ---------- Theme toggle (day / night) ---------- */
+  var themeBtn = document.getElementById("themeBtn");
+  themeBtn.addEventListener("click", function(){
+    var root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  });
+})();
+</script>
+</body>
+</html>
